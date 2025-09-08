@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - IBS Learning</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* page-specific styles (kept from your design) */
+    body {
+      background: linear-gradient(135deg, #1e40af 0%, #dc2626 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .login-container {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .15);
+      padding: 48px 40px;
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .login-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(135deg, #1e40af 0%, #dc2626 100%)
+    }
+
+    .login-logo {
+      text-align: center;
+      margin-bottom:20px;
+    }
+
+   .login-logo img {
+  height: 60px;            /* control size (adjust as needed) */
+  max-width: 100%;
+  border-radius: 8px;      /* optional rounded corners */
+  object-fit: contain;     /* keeps proportions */
+}
+
+
+    .login-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 8px
+    }
+
+    .login-subtitle {
+      text-align: center;
+      color: #6b7280;
+      margin-bottom: 32px;
+      font-size: .95rem
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      color: #374151;
+      font-size: .9rem
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      outline: 0;
+      font-size: 1rem;
+      transition: .2s;
+      background: #f9fafb
+    }
+
+    .form-input:focus {
+      border-color: #dc2626;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, .1)
+    }
+
+    .forgot-link {
+      align-self: flex-end;
+      color: #1e40af;
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 500
+    }
+
+    .login-error,
+    .login-success {
+      display: none;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: .9rem
+    }
+
+    .login-error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #dc2626
+    }
+
+    .login-success {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #16a34a
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #dc2626 0%, #1e40af 100%);
+      color: #fff;
+      border: none;
+      padding: 16px 24px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative
+    }
+
+    .loading-spinner {
+      display: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid transparent;
+      border-top: 2px solid #fff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-right: 8px
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 24px 0;
+      color: #6b7280;
+      font-size: .9rem
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e5e7eb
+    }
+
+    .divider span {
+      padding: 0 16px
+    }
+
+    .demo-credentials {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 20px
+    }
+
+    .demo-btn {
+      background: #f8fafc;
+      border: 2px solid #1e40af;
+      color: #1e40af;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: .85rem;
+      font-weight: 500
+    }
+
+    .back-link {
+      text-align: center;
+      margin-top: 24px
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login-container">
+    <div class="login-logo"><img src="assets/logo.jpg" alt="IBS Logo"></div>
+    <h1 class="login-title">Welcome Back</h1>
+    <p class="login-subtitle">Sign in to your IBS Learning Platform account</p>
+
+    <form id="loginForm" class="login-form">
+      <div>
+        <label class="form-label" for="username">Username or Email</label>
+        <input id="username" class="form-input" required autocomplete="username">
+      </div>
+      <div>
+        <label class="form-label" for="password">Password</label>
+        <input id="password" type="password" class="form-input" required autocomplete="current-password">
+      </div>
+      <a id="forgotPassword" class="forgot-link" href="#">Forgot your password?</a>
+      <div id="loginError" class="login-error"></div>
+      <div id="loginSuccess" class="login-success"></div>
+      <button id="signInBtn" type="submit" class="btn-primary">
+        <span id="loadingSpinner" class="loading-spinner"></span>
+        <span id="buttonText">Sign In</span>
+      </button>
+    </form>
+
+    <div class="divider"><span>or</span></div>
+    <div class="demo-credentials">
+      <h4>Demo Account</h4>
+      <p><strong>Username:</strong> demo@ibs.com</p>
+      <p><strong>Password:</strong> demo123</p>
+      <button id="useDemoBtn" type="button" class="demo-btn">Use Demo Credentials</button>
+    </div>
+
+    <div class="back-link"><a href="index.html">← Back to Home</a></div>
+  </div>
+
+  <script src="js/login.js"></script>
+</body>
+
+</html>

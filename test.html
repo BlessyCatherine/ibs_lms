@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Moodle API Test</title>
+</head>
+<body>
+    <h1>Moodle API Test</h1>
+    <pre id="output"></pre>
+
+    <script>
+        const token = "6d7ce598ce908602d511b3abdcd59764"; // Replace with your valid token
+
+        const url = `http://localhost/webservice/rest/server.php` +
+            `?wstoken=${token}&wsfunction=core_webservice_get_site_info&moodlewsrestformat=json`;
+
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+                document.getElementById('output').textContent = JSON.stringify(data, null, 2);
+            })
+            .catch(error => {
+                console.error(error);
+                document.getElementById('output').textContent = 'Error: ' + error;
+            });
+    </script>
+</body>
+</html>

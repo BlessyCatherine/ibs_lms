@@ -1,0 +1,20 @@
+[
+  {
+    "time": 10,
+    "question": "What is 2 + 2?",
+    "options": [3, 4, 5],
+    "answer": 4
+  },
+  {
+    "time": 25,
+    "question": "Capital of France?",
+    "options": ["Paris", "Rome", "Berlin"],
+    "answer": "Paris"
+  },
+  {
+    "time": 40,
+    "question": "What color is the sky?",
+    "options": ["Green", "Blue", "Red"],
+    "answer": "Blue"
+  }
+]
